@@ -1,0 +1,25 @@
+# Datasets
+Fake.csv
+True.csv
+data/
+*.csv
+
+# SQLite Database
+database/history.db
+*.db
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+.gemini/

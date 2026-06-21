@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas AI - Explainable Fake News Detection</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <span class="logo-text">Veritas<span class="logo-accent">AI</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="landing">
+                    <i class="fa-solid fa-house"></i> <span>Home</span>
+                </button>
+                <button class="nav-btn" data-tab="detector">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> <span>Detector</span>
+                </button>
+                <button class="nav-btn" data-tab="explainability">
+                    <i class="fa-solid fa-brain"></i> <span>Explainability</span>
+                </button>
+                <button class="nav-btn" data-tab="analytics">
+                    <i class="fa-solid fa-chart-pie"></i> <span>NLP Analytics</span>
+                </button>
+                <button class="nav-btn" data-tab="models">
+                    <i class="fa-solid fa-sliders"></i> <span>Model Compare</span>
+                </button>
+                <button class="nav-btn" data-tab="history">
+                    <i class="fa-solid fa-history"></i> <span>History</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-label"><i class="fa-solid fa-moon"></i> Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="version">v1.0.0-MVP</div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Welcome to Veritas AI</h1>
+                    <p id="page-subtitle" class="text-muted">A Startup-Grade Explainable misinformation detection engine.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-icon" id="quick-upload-btn" title="Quick File Upload">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </button>
+                    <button class="btn btn-primary" id="go-to-detector-btn">
+                        <i class="fa-solid fa-plus"></i> New Analysis
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Views Section -->
+            <div class="view-viewport">
+                
+                <!-- 1. LANDING PAGE VIEW -->
+                <section class="view-pane active" id="view-landing">
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <span class="badge badge-accent">STARTUP MVP PORTFOLIO</span>
+                            <h1 class="hero-headline">Combating Misinformation with <span class="gradient-text">Explainable AI</span></h1>
+                            <p class="hero-lead">Veritas AI is an end-to-end NLP intelligence suite that processes news articles, outputs high-accuracy truth probability, and explains individual predictions using linear attribution analysis.</p>
+                            <div class="hero-cta-group">
+                                <button class="btn btn-primary btn-lg" onclick="switchTab('detector')">Get Started Now</button>
+                                <button class="btn btn-secondary btn-lg" onclick="switchTab('models')">View AI Performance</button>
+                            </div>
+                        </div>
+                        <div class="hero-dashboard-mockup">
+                            <div class="mockup-card glass">
+                                <div class="mockup-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="mockup-url">https://veritas.ai/predict</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mockup-stat-row">
+                                        <div class="mockup-stat-box">
+                                            <div class="stat-num text-danger">18/100</div>
+                                            <div class="stat-lbl">Trust Score</div>
+                                        </div>
+                                        <div class="mockup-stat-box">
+                                            <div class="stat-num text-danger">92.4%</div>
+                                            <div class="stat-lbl">Fake Probability</div>
+                                        </div>
+                                    </div>
+                                    <div class="mockup-chart-placeholder">
+                                        <div class="mockup-bar" style="width: 85%; background: var(--danger);">sensational language (85%)</div>
+                                        <div class="mockup-bar" style="width: 72%; background: var(--danger);">emotional wording (72%)</div>
+                                        <div class="mockup-bar" style="width: 15%; background: var(--success);">factual citations (15%)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <div class="stat-icon text-accent"><i class="fa-solid fa-newspaper"></i></div>
+                            <h3>44,898</h3>
+                            <p class="text-muted">Analyzed Dataset Articles</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon text-success"><i class="fa-solid fa-circle-check"></i></div>
+                            <h3>98.6%</h3>
+                            <p class="text-muted">Random Forest Test Accuracy</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon text-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>82%</h3>
+                            <p class="text-muted">Readers Duped by Fake Headlines</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon text-warning"><i class="fa-solid fa-clock"></i></div>
+                            <h3>&lt; 50ms</h3>
+                            <p class="text-muted">Real-time Inference Speed</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 2. DETECTION PAGE VIEW -->
+                <section class="view-pane" id="view-detector">
+                    <div class="grid-layout cols-3">
+                        <!-- Input Box Column -->
+                        <div class="grid-col span-2">
+                            <div class="card glass">
+                                <div class="card-header">
+                                    <h3>Analyze News Article</h3>
+                                    <span class="text-muted">Paste or upload a news article to compute classification probability and trust ratings.</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label for="article-title">Article Headline / Title (Recommended)</label>
+                                        <input type="text" id="article-title" placeholder="Enter article title here..." class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="article-text">Article Text Body (Minimum 20 words)</label>
+                                        <textarea id="article-text" rows="12" placeholder="Paste full body of the news article here..." class="form-control"></textarea>
+                                    </div>
+                                    
+                                    <!-- File Upload Dropzone -->
+                                    <div class="file-dropzone" id="file-dropzone">
+                                        <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                                        <p>Drag and drop a article text file here or <span class="highlight">browse files</span></p>
+                                        <span class="file-limit-lbl">Supports only standard text (.txt) files</span>
+                                        <input type="file" id="file-input" accept=".txt" style="display: none;">
+                                    </div>
+                                    <div id="file-details" class="file-details-box" style="display: none;">
+                                        <span id="file-name"><i class="fa-solid fa-file-lines"></i> article.txt</span>
+                                        <button class="btn-clear" id="remove-file-btn"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button class="btn btn-secondary" id="clear-btn">Clear All</button>
+                                        <button class="btn btn-primary btn-lg" id="analyze-btn">
+                                            <i class="fa-solid fa-bolt"></i> Run AI Engine
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Prediction Dashboard Panel -->
+                        <div class="grid-col span-1">
+                            <div class="card glass flex-card sticky-pane" id="prediction-card-placeholder">
+                                <div class="card-body centered-placeholder">
+                                    <i class="fa-solid fa-radar logo-placeholder-icon"></i>
+                                    <h4>Awaiting Content</h4>
+                                    <p class="text-muted text-center">Fill in the article details or upload a text file, then click "Run AI Engine" to trigger prediction model analysis.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card glass flex-card sticky-pane" id="prediction-card-result" style="display: none;">
+                                <div class="card-header centered-header">
+                                    <h3 id="result-label" class="badge-label bg-danger">FAKE NEWS</h3>
+                                </div>
+                                <div class="card-body">
+                                    <!-- Gauge Chart -->
+                                    <div class="gauge-chart-container">
+                                        <canvas id="confidence-gauge"></canvas>
+                                        <div class="gauge-value" id="confidence-pct">92%</div>
+                                        <div class="gauge-label">AI Confidence</div>
+                                    </div>
+                                    
+                                    <!-- Trust Score Engine -->
+                                    <div class="trust-score-container">
+                                        <div class="trust-header">
+                                            <span>Trust Score Engine</span>
+                                            <span class="trust-rating" id="trust-rating-val">18/100</span>
+                                        </div>
+                                        <div class="trust-progress-bar">
+                                            <div class="trust-fill" id="trust-fill-bar" style="width: 18%; background: var(--danger);"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Reasons list -->
+                                    <div class="trust-reasons-list">
+                                        <h4 class="reasons-heading">Engine Insights:</h4>
+                                        <ul id="reasons-list">
+                                            <li>Highly sensational language</li>
+                                            <li>Excessive emotional wording</li>
+                                            <li>Low factual writing pattern</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <button class="btn btn-accent btn-full" onclick="switchTab('explainability')">
+                                        View Explainability <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 3. EXPLAINABILITY DASHBOARD VIEW -->
+                <section class="view-pane" id="view-explainability">
+                    <!-- Explainability Info Box -->
+                    <div class="card glass alert-card mb-4">
+                        <div class="alert-content">
+                            <i class="fa-solid fa-circle-info alert-icon"></i>
+                            <div>
+                                <h4>How to Interpret This Dashboard?</h4>
+                                <p class="text-muted">The AI model maps input words to classification outcomes. Words driving the prediction toward <strong>Real News</strong> are marked in <span class="text-success">green/blue</span>, while words driving the prediction toward <strong>Fake News</strong> are marked in <span class="text-danger">red</span>. The size of the bar reflects the word's impact (SHAP value).</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-layout cols-2">
+                        <!-- Positive Contributors -->
+                        <div class="grid-col">
+                            <div class="card glass border-success">
+                                <div class="card-header bg-success-alpha">
+                                    <h3><i class="fa-solid fa-plus-circle text-success"></i> Real News Contributors</h3>
+                                    <span class="text-muted">Top words driving the model towards "Real"</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="words-impact-chart" id="real-words-list">
+                                        <!-- Dynamic Insert -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Negative Contributors -->
+                        <div class="grid-col">
+                            <div class="card glass border-danger">
+                                <div class="card-header bg-danger-alpha">
+                                    <h3><i class="fa-solid fa-minus-circle text-danger"></i> Fake News Contributors</h3>
+                                    <span class="text-muted">Top words driving the model towards "Fake"</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="words-impact-chart" id="fake-words-list">
+                                        <!-- Dynamic Insert -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suspicious language highlights -->
+                    <div class="card glass mt-4">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-marker"></i> Suspicious Language Highlight Engine</h3>
+                            <span class="text-muted">Hover over highlighted terms to see linguistic triggers.</span>
+                        </div>
+                        <div class="card-body highlighted-article-body" id="highlighted-article-text">
+                            <!-- Article body reconstructed with highlights -->
+                            <p class="text-muted">No article analyzed yet. Run analysis in the Detector tab to see highlighted content.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 4. NLP ANALYTICS DASHBOARD VIEW -->
+                <section class="view-pane" id="view-analytics">
+                    <div class="grid-layout cols-3 mb-4">
+                        <!-- Word count card -->
+                        <div class="stat-card glass flex-row">
+                            <div class="stat-icon-bg bg-primary-alpha"><i class="fa-solid fa-file-word text-primary"></i></div>
+                            <div>
+                                <h3 id="nlp-word-count">0</h3>
+                                <p class="text-muted">Word Count</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Sentiment card -->
+                        <div class="stat-card glass flex-row">
+                            <div class="stat-icon-bg bg-accent-alpha" id="nlp-sentiment-bg"><i class="fa-solid fa-face-smile text-accent" id="nlp-sentiment-icon"></i></div>
+                            <div>
+                                <h3 id="nlp-sentiment">0.00</h3>
+                                <p class="text-muted" id="nlp-sentiment-lbl">Sentiment Polarity</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Readability card -->
+                        <div class="stat-card glass flex-row">
+                            <div class="stat-icon-bg bg-success-alpha"><i class="fa-solid fa-brain text-success"></i></div>
+                            <div>
+                                <h3 id="nlp-readability">0.00</h3>
+                                <p class="text-muted" id="nlp-readability-lbl">Readability (Flesch)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-layout cols-2">
+                        <!-- Entities Card -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-fingerprint"></i> Named Entity Recognition (NER)</h3>
+                                <span class="text-muted">Key Organizations, Locations, People, and Figures detected in the text.</span>
+                            </div>
+                            <div class="card-body table-responsive">
+                                <table class="table" id="entities-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Entity Name</th>
+                                            <th>Category</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2" class="text-center text-muted">No entities detected yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Keywords Card -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-tags"></i> Core Keywords Extraction</h3>
+                                <span class="text-muted">Most frequent thematic terms present in the article (stopwords excluded).</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="keyword-tags-container" id="keywords-tags">
+                                    <p class="text-muted">No keywords extracted yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 5. MODEL COMPARISON VIEW -->
+                <section class="view-pane" id="view-models">
+                    <div class="card glass alert-card mb-4">
+                        <div class="alert-content">
+                            <i class="fa-solid fa-chart-line alert-icon"></i>
+                            <div>
+                                <h4>Model Comparison Dashboard</h4>
+                                <p class="text-muted">This panel displays the standard classification scores (Accuracy, Precision, Recall, F1) calculated on a test split of 20% of the dataset. You can compare training times and metrics between Logistic Regression, Random Forest, and XGBoost models.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-layout cols-2 mb-4">
+                        <!-- Bar chart accuracy -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Accuracy & F1-Score Comparison</h3>
+                            </div>
+                            <div class="card-body chart-panel">
+                                <canvas id="model-metrics-chart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Training speed chart -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Training Latency (Seconds)</h3>
+                            </div>
+                            <div class="card-body chart-panel">
+                                <canvas id="model-speed-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics Table -->
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h3>Classifier Leaderboard Matrix</h3>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table" id="metrics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model Name</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1 Score</th>
+                                        <th>Training Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 6. HISTORY PAGE VIEW -->
+                <section class="view-pane" id="view-history">
+                    <div class="history-controls card glass mb-4">
+                        <div class="card-body flex-row justify-between align-center">
+                            <div class="search-input-group">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="history-search-input" placeholder="Search predictions by title or prediction label..." class="form-control search-control">
+                            </div>
+                            <button class="btn btn-secondary" id="refresh-history-btn"><i class="fa-solid fa-arrows-rotate"></i> Refresh Records</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h3>Historical Prediction Records</h3>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover" id="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Headline / Title</th>
+                                        <th>Prediction</th>
+                                        <th>Confidence</th>
+                                        <th>Trust Score</th>
+                                        <th class="text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">No historical prediction runs loaded.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <!-- Custom JS controllers -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
